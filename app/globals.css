@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #1a1a1a;
+  --bg-alt: #150d08;
+  --surface: #2c1810;
+  --surface-glass: rgba(44, 24, 16, 0.55);
+  --fg: #f5efe6;
+  --fg-muted: rgba(245, 239, 230, 0.65);
+  --border-glass: rgba(200, 155, 60, 0.18);
+}
+
+[data-theme="light"] {
+  --bg: #fbf8f3;
+  --bg-alt: #f1e9db;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.6);
+  --fg: #2c1810;
+  --fg-muted: rgba(44, 24, 16, 0.65);
+  --border-glass: rgba(44, 24, 16, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #c89b3c;
+  border-radius: 999px;
+}
+
+@layer utilities {
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  .bg-app {
+    background-color: var(--bg);
+  }
+  .text-fg {
+    color: var(--fg);
+  }
+  .text-fg-muted {
+    color: var(--fg-muted);
+  }
+  .border-glass {
+    border-color: var(--border-glass);
+  }
+
+  .glass {
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border-glass);
+  }
+
+  .grain-overlay {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(200, 155, 60, 0.12) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #e3c077, #c89b3c 45%, #8a6a2a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Signature element: the UP66 wax-seal stamp, echoing the "66" in the
+     cafe's name and its 66 Tehsil Road address. Used sparingly. */
+  .seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(200, 155, 60, 0.55);
+    box-shadow: inset 0 0 0 4px rgba(200, 155, 60, 0.12);
+  }
+  .seal::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(200, 155, 60, 0.35);
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid #c89b3c;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}

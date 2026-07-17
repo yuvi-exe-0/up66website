@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://up66cafe.com/sitemap.xml
